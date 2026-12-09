@@ -415,6 +415,7 @@ footer a:hover,footer button:hover{color:var(--paper)}
   .doc .toc ol{columns:1}
 }
 
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -625,9 +626,9 @@ footer a:hover,footer button:hover{color:var(--paper)}
       </div>
       <form class="form" id="form" novalidate>
         <label class="sr" for="f-name">Your name</label>
-        <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+        <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100" required>
         <label class="sr" for="f-email">Email</label>
-        <input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+        <input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" maxlength="200" required>
         <div class="dd-row">
           <div class="dd" data-name="industry">
             <span class="sr" id="l-industry">Industry</span>
@@ -660,7 +661,8 @@ footer a:hover,footer button:hover{color:var(--paper)}
           </div>
         </div>
         <label class="sr" for="f-msg">Message</label>
-        <textarea id="f-msg" name="message" rows="5" placeholder="Message" required></textarea>
+        <textarea id="f-msg" name="message" rows="5" placeholder="Message" maxlength="5000" required></textarea>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="consent-note">We only use what you send to reply to you. See the <a href="#privacy">privacy policy</a>.</p>
         <div class="form-foot">
           <button class="btn" type="submit">Send message →</button>
@@ -1107,7 +1109,7 @@ form.addEventListener("submit", function (e) {
   if (FORM_ENDPOINT) {
     say("Sending…");
     var btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
-    var payload = { access_key: FORM_KEY, subject: d.type + " inquiry from " + d.name, from_name: "Patience Told website", botcheck: "",
+    var payload = { access_key: FORM_KEY, subject: d.type + " inquiry from " + d.name, from_name: "Patience Told website", botcheck: f.botcheck && f.botcheck.checked ? "1" : "",
                     name: d.name, email: d.email, industry: d.industry, project_type: d.type, message: d.message };
     // Sent as ordinary form fields, the same way a plain HTML form would, so no browser pre-check is needed.
     var fd = new FormData(); Object.keys(payload).forEach(function (k) { fd.append(k, payload[k]); });
